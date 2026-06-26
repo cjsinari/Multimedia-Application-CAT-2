@@ -1,0 +1,121 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f4;
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container & Typography */
+.container {
+    width: 100%;
+    max-width: 800px; /* Limits max width on desktop */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #1e4620; 
+    margin-bottom: 1.5rem;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Perfect 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #000;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Hidden state class applied via JavaScript */
+.video-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* Accessible Interactive Button */
+button {
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+button:focus-visible {
+    outline: 3px solid #81c784;
+    outline-offset: 2px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Description Text */
+.description {
+    font-size: 1.1rem;
+    color: #4a5568;
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: justify;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    button {
+        width: 100%; /* Full-width button on small mobile screens */
+        padding: 14px;
+    }
+}
